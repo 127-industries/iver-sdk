@@ -1,7 +1,7 @@
 {
-  "name": "iver-sdk",
-  "version": "0.0.1",
-  "description": "Stencil Component Starter",
+  "name": "@jez.luka/iver-sdk",
+  "version": "0.1.2",
+  "description": "iVer SDK - Identity verification SDK for showcasing real world SDK architecture and integration.",
   "main": "dist/index.cjs.js",
   "module": "dist/index.js",
   "types": "dist/types/index.d.ts",
@@ -10,12 +10,21 @@
   "unpkg": "dist/iver-sdk/iver-sdk.esm.js",
   "exports": {
     ".": {
-      "import": "./dist/iver-sdk/iver-sdk.esm.js",
-      "require": "./dist/iver-sdk/iver-sdk.cjs.js"
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs.js",
+      "types": "./dist/types/index.d.ts"
     },
-    "./my-component": {
-      "import": "./dist/components/my-component.js",
-      "types": "./dist/components/my-component.d.ts"
+    "./selfie-capture": {
+      "import": "./dist/components/selfie-capture.js",
+      "types": "./dist/components/selfie-capture.d.ts"
+    },
+    "./phone-input": {
+      "import": "./dist/components/phone-input.js",
+      "types": "./dist/components/phone-input.d.ts"
+    },
+    "./address-form": {
+      "import": "./dist/components/address-form.js",
+      "types": "./dist/components/address-form.d.ts"
     },
     "./loader": {
       "import": "./loader/index.js",
@@ -25,18 +34,23 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/stenciljs/component-starter.git"
+    "url": "https://github.com/127-industries/iver-sdk.git"
   },
   "files": [
     "dist/",
     "loader/"
   ],
+  "homepage": "https://github.com/127-industries/iver-sdk/#readme.md",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "stencil build",
     "start": "stencil build --dev --watch --serve",
     "test": "stencil test --spec --e2e",
     "test.watch": "stencil test --spec --e2e --watchAll",
-    "generate": "stencil generate"
+    "generate": "stencil generate",
+    "prepublishOnly": "npm run build"
   },
   "devDependencies": {
     "@stencil/core": "^4.27.1",
@@ -49,8 +63,6 @@
   },
   "license": "MIT",
   "dependencies": {
-    "imask": "^7.6.1",
-    "input-format": "^0.3.14",
     "libphonenumber-js": "^1.12.31"
   }
 }

@@ -1,0 +1,37 @@
+# Source files
+src/
+.stencil/
+
+# Tests
+**/*.spec.ts
+**/*.e2e.ts
+**/test/
+
+# Development
+.editorconfig
+.gitignore
+.vscode/
+.idea/
+.npmrc
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml
+
+# Documentation (optional - remove if you want to include)
+docs/
+*.md
+!README.md
+
+# Configuration
+tsconfig.json
+stencil.config.ts
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build artifacts not needed
+*.tsbuildinfo

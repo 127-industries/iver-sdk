@@ -129,13 +129,13 @@
 }
 
 /* Focus Visible Utility */
-.focus-ring:focus-visible {
+.iver-focus-ring:focus-visible {
   outline: 2px solid var(--color-primary-500);
   outline-offset: 2px;
 }
 
 /* Visually Hidden (for accessibility) */
-.visually-hidden {
+.iver-visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -148,7 +148,7 @@
 }
 
 /* Truncate Text */
-.truncate {
+.iver-truncate {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -161,7 +161,7 @@
   }
 }
 
-.spinner {
+.iver-spinner {
   animation: spin 1s linear infinite;
 }
 
@@ -175,22 +175,22 @@
   }
 }
 
-.fade-in {
+.iver-fade-in {
   animation: fadeIn var(--transition-base);
 }
 
 /* Interactive Elements */
-.interactive {
+.iver-interactive {
   cursor: pointer;
   user-select: none;
   transition: all var(--transition-fast);
 }
 
-.interactive:hover {
+.iver-interactive:hover {
   opacity: 0.9;
 }
 
-.interactive:active {
+.iver-interactive:active {
   transform: scale(0.98);
 }
 
@@ -232,24 +232,30 @@
 }
 
 /* Error state */
-.iver-sdk span.error {
+.iver-sdk span.iver-error {
   color: var(--color-error-500);
 }
 
-.iver-sdk input.error {
+.iver-sdk input.iver-error {
   border-color: var(--color-border-error);
 }
 
-.iver-sdk input.error:focus {
+.iver-sdk input.iver-error:focus {
   border-color: var(--color-border-error);
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
 }
 
-.iver-sdk .error-message {
+.iver-sdk .iver-error-message {
   color: var(--color-text-error);
 }
 
 .iver-sdk span, .iver-sdk label {
   font-size: var(--font-size-base);
   font-family: var(--font-family-base);
+}
+
+.iver-form-label {
+  font-weight: 500;
+  font-size: 14px;
+  color: #333;
 }

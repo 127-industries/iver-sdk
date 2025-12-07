@@ -11,19 +11,19 @@ interface FormInputGroupProps {
 
 export default function FormInputGroup(props: Readonly<FormInputGroupProps>) {
   return (
-    <div class="form-group">
-      <label htmlFor={props.input.id} class="form-label">
-        {props.label} {props.required && <span class="required">*</span>}
+    <div class="iver-form-group">
+      <label htmlFor={props.input.id} class="iver-form-label">
+        {props.label} {props.required && <span class="iver-required">*</span>}
       </label>
       <input
         class={{
-          'form-input': true,
-          'error': !!props.error,
+          'iver-form-input': true,
+          'iver-error': !!props.error,
         }}
         {...props.input}
       />
       {props.error && (
-        <span class="error-message">{props.error}</span>
+        <span class="iver-error">{props.error}</span>
       )}
     </div>
   )

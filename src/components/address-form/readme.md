@@ -7,9 +7,11 @@
 
 ## Properties
 
-| Property    | Attribute    | Description | Type      | Default |
-| ----------- | ------------ | ----------- | --------- | ------- |
-| `hasSubmit` | `has-submit` |             | `boolean` | `false` |
+| Property                        | Attribute                          | Description | Type                      | Default     |
+| ------------------------------- | ---------------------------------- | ----------- | ------------------------- | ----------- |
+| `controller`                    | --                                 |             | `IVerComponentController` | `undefined` |
+| `hasSubmit`                     | `has-submit`                       |             | `boolean`                 | `false`     |
+| `unregisterControllerOnUnmount` | `unregister-controller-on-unmount` |             | `boolean`                 | `true`      |
 
 
 ----------------------------------------------

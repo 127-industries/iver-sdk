@@ -6,7 +6,7 @@
   --selfie-capture-frame-border-radius: 24px;
 }
 
-.selfie-capture-container {
+.iver-selfie-capture-container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -19,7 +19,7 @@
   font-family: var(--font-family-base);
 }
 
-.stream-with-guiding-frame-container {
+.iver-stream-with-guiding-frame-container {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -29,7 +29,7 @@
   border-radius: var(--selfie-capture-frame-border-radius);
 }
 
-.stream-with-guiding-frame-container .selfie-capture-stream {
+.iver-stream-with-guiding-frame-container .iver-selfie-capture-stream {
   height: 100%;
   width: 100%;
   object-fit: cover;
@@ -37,7 +37,7 @@
   border-radius: var(--selfie-capture-frame-border-radius);
 }
 
-.stream-with-guiding-frame-container .selfie-capture-guiding-frame {
+.iver-stream-with-guiding-frame-container .iver-selfie-capture-guiding-frame {
   position: absolute;
   top: calc(50% - 175px);
   left: calc(50% - 100px);
@@ -48,7 +48,7 @@
   z-index: 50;
 }
 
-.selfie-capture-blurred-container {
+.iver-selfie-capture-blurred-container {
   position: absolute;
   display: flex;
   justify-content: center;
@@ -70,7 +70,11 @@
   border-bottom-right-radius: var(--selfie-capture-frame-border-radius);
 }
 
-.selfie-capture-button {
+.iver-selfie-capture-blurred-container svg {
+  color: var(--color-text-primary);
+}
+
+.iver-selfie-capture-button {
   position: relative;
   height: 72px;
   width: 72px;
@@ -82,7 +86,7 @@
   cursor: pointer;
 }
 
-.selfie-capture-button::before {
+.iver-selfie-capture-button::before {
   content: '';
   position: absolute;
   top: 2px;
@@ -95,18 +99,18 @@
   background-color: var(--color-white);
 }
 
-.selfie-capture-canvas {
+.iver-selfie-capture-canvas {
   display: none;
 }
 
-.selfie-capture-preview {
+.iver-selfie-capture-preview {
   height: var(--selfie-capture-stream-height);
   width: var(--selfie-capture-stream-width);
   border-radius: var(--selfie-capture-frame-border-radius);
   object-fit: cover;
 }
 
-.selfie-capture-preview-control {
+.iver-selfie-capture-preview-control {
   height: 48px;
   width: 48px;
   border-radius: 8px;
@@ -115,7 +119,7 @@
   cursor: pointer;
 }
 
-.selfie-capture-camera-error-container {
+.iver-selfie-capture-camera-error-container {
   display: flex;
 
   width: 100%;

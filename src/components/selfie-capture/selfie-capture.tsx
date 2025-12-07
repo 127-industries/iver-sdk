@@ -2,6 +2,7 @@ import { Component, h, Host, Prop, State } from '@stencil/core'
 import * as SelfieCaptureHelpers from '@/components/selfie-capture/selfie-capture.helpers'
 import type { CameraError, CustomPermissionState } from '@/components/selfie-capture/types/selfie-capture.types'
 import { CAMERA_ERROR_LOOKUP } from '@/components/selfie-capture/selfie-capture.configs'
+import { IVerComponentController } from '@/sdk/iver-component-controller'
 
 /**
  * FLOW Description
@@ -23,6 +24,8 @@ const FACING_MODE = 'user'
   shadow: false
 })
 export class SelfieCapture {
+  @Prop() controller: IVerComponentController
+  @Prop() unregisterControllerOnUnmount: boolean = true
   @Prop() imageQuality: number = 0.92
   @Prop() targetWidth: number = 1080
   @Prop() enableGuide: boolean = true
@@ -37,23 +40,31 @@ export class SelfieCapture {
 
   private videoRef?: HTMLVideoElement
   private canvasRef?: HTMLCanvasElement
+  private componentId = 'selfie-capture'
 
   async componentDidLoad() {
+    this.controller.register(this.componentId, this.getData)
     await this.initializeCamera()
+  }
+
+  disconnectedCallback() {
+    if (this.unregisterControllerOnUnmount) {
+      this.controller.unregister(this.componentId)
+    }
   }
 
   render() {
     if (this.isImageConfirmed) {
       return (
-        <Host class="iver-sdk selfie-capture-container">
-          <img class="selfie-capture-preview" src={this.selfieUrl} alt="person's selfie image"/>
+        <Host class="iver-sdk iver-selfie-capture-container">
+          <img class="iver-selfie-capture-preview" src={this.selfieUrl} alt="person's selfie image"/>
         </Host>
       )
     }
 
     if (this.selfieUrl) {
       return (
-        <Host class="iver-sdk selfie-capture-container">
+        <Host class="iver-sdk iver-selfie-capture-container">
           <selfie-capture-preview
             selfieUrl={this.selfieUrl}
             onSelfieConfirm={this.confirmSelfie}
@@ -64,27 +75,27 @@ export class SelfieCapture {
     }
 
     return (
-      <Host class="iver-sdk selfie-capture-container">
-        <div class="stream-with-guiding-frame-container">
+      <Host class="iver-sdk iver-selfie-capture-container">
+        <div class="iver-stream-with-guiding-frame-container">
           {
             this.cameraError && (
-              <div class="selfie-capture-camera-error-container">
-                <span class="error">{this.cameraError.message}</span>
+              <div class="iver-selfie-capture-camera-error-container">
+                <span class="iver-error">{this.cameraError.message}</span>
               </div>
             )
           }
 
-          <div class="selfie-capture-guiding-frame"/>
+          <div class="iver-selfie-capture-guiding-frame"/>
           <video
             ref={(el) => (this.videoRef = el)}
-            class="selfie-capture-stream"
+            class="iver-selfie-capture-stream"
           />
-          <div class="selfie-capture-blurred-container">
-            <button class="selfie-capture-button" onClick={this.captureSelfie}/>
+          <div class="iver-selfie-capture-blurred-container">
+            <button class="iver-selfie-capture-button" onClick={this.captureSelfie}/>
           </div>
         </div>
 
-        <canvas ref={(el) => (this.canvasRef = el)} class="selfie-capture-canvas"/>
+        <canvas ref={(el) => (this.canvasRef = el)} class="iver-selfie-capture-canvas"/>
       </Host>
     )
   }

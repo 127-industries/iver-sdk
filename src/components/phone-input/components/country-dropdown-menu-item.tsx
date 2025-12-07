@@ -11,20 +11,20 @@ export function CountryDropdownMenuItem(props: Readonly<CountryDropdownMenuItemP
   return (
     <li
       class={{
-        'country-dropdown__item': true,
-        'country-dropdown__item--selected': props.isSelected
+        'iver-country-dropdown__item': true,
+        'iver-country-dropdown__item--selected': props.isSelected
       }}
       role="option"
       aria-selected={props.isSelected.toString()}
       tabIndex={0}
       {...props}
     >
-      <div class="country-dropdown__item-cell-code-container">
-        <span class="country-dropdown__cell">{props.code}</span>
+      <div class="iver-country-dropdown__item-cell-code-container">
+        <span class="iver-country-dropdown__cell">{props.code}</span>
       </div>
 
-      <span class="country-dropdown__cell-lg">{props.name}</span>
-      <span class="country-dropdown__cell-calling-code">{props.callingCode}</span>
+      <span class="iver-country-dropdown__cell-lg">{props.name}</span>
+      <span class="iver-country-dropdown__cell-calling-code">{props.callingCode}</span>
     </li>
   )
 }

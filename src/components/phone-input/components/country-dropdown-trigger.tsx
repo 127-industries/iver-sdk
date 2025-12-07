@@ -13,23 +13,23 @@ export function CountryDropdownTrigger(props: Readonly<CountryDropdownTriggerPro
     <button
       type="button"
       class={{
-        'country-dropdown__trigger': true,
-        'country-dropdown__trigger--open': props.isOpen
+        'iver-country-dropdown__trigger': true,
+        'iver-country-dropdown__trigger--open': props.isOpen
       }}
       aria-haspopup="listbox"
       aria-expanded={props.isOpen.toString()}
       {...props}
     >
-      <div class="country-dropdown__code-container">
+      <div class="iver-country-dropdown__code-container">
         <span>{props.country.code}</span>
       </div>
 
-      <span class="country-dropdown__calling-code">{props.country.callingCode}</span>
+      <span class="iver-country-dropdown__calling-code">{props.country.callingCode}</span>
 
       <svg
         class={{
-          'country-dropdown__chevron': true,
-          'open': props.isOpen
+          'iver-country-dropdown__chevron': true,
+          'iver-open': props.isOpen
         }}
         width="12"
         height="12"

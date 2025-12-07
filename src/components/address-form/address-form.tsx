@@ -3,6 +3,7 @@ import FormInputGroup from './components/form-input-group'
 import * as AddressFormHelpers from './address-form.helpers'
 import type { AddressFormState, FormStateKey } from './types/address-form.types'
 import { TRANSFORMER_LOOKUP, TRANSFORMER_TYPES } from '@/components/address-form/address-form.configs'
+import { IVerComponentController } from '@/sdk/iver-component-controller'
 
 @Component({
   tag: 'address-form',
@@ -11,7 +12,8 @@ import { TRANSFORMER_LOOKUP, TRANSFORMER_TYPES } from '@/components/address-form
 })
 export class AddressForm {
   @Prop() hasSubmit: boolean = false
-
+  @Prop() controller: IVerComponentController
+  @Prop() unregisterControllerOnUnmount: boolean = true
   @State() streetAddress: AddressFormState = {
     value: '',
     error: '',
@@ -37,11 +39,22 @@ export class AddressForm {
     error: '',
     touched: false
   }
+  private componentId = 'address-form'
+
+  componentDidLoad() {
+    this.controller.register(this.componentId, this.getData)
+  }
+
+  disconnectedCallback() {
+    if (this.unregisterControllerOnUnmount) {
+      this.controller.unregister(this.componentId)
+    }
+  }
 
   render() {
     return (
-      <Host class="iver-sdk address-form-container">
-        <form class="address-form" onSubmit={this.handleSubmit}>
+      <Host class="iver-sdk iver-address-form-container">
+        <form class="iver-address-form" onSubmit={this.handleSubmit}>
           <FormInputGroup
             label="Street Address"
             input={{
@@ -108,7 +121,7 @@ export class AddressForm {
           />
 
           {
-            this.hasSubmit && <button type="submit" class="submit-button">Submit Address</button>
+            this.hasSubmit && <button type="submit" class="iver-submit-button">Submit Address</button>
           }
         </form>
       </Host>

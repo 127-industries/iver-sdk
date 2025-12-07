@@ -7,11 +7,13 @@
 
 ## Properties
 
-| Property       | Attribute       | Description | Type      | Default |
-| -------------- | --------------- | ----------- | --------- | ------- |
-| `enableGuide`  | `enable-guide`  |             | `boolean` | `true`  |
-| `imageQuality` | `image-quality` |             | `number`  | `0.92`  |
-| `targetWidth`  | `target-width`  |             | `number`  | `1080`  |
+| Property                        | Attribute                          | Description | Type                      | Default     |
+| ------------------------------- | ---------------------------------- | ----------- | ------------------------- | ----------- |
+| `controller`                    | --                                 |             | `IVerComponentController` | `undefined` |
+| `enableGuide`                   | `enable-guide`                     |             | `boolean`                 | `true`      |
+| `imageQuality`                  | `image-quality`                    |             | `number`                  | `0.92`      |
+| `targetWidth`                   | `target-width`                     |             | `number`                  | `1080`      |
+| `unregisterControllerOnUnmount` | `unregister-controller-on-unmount` |             | `boolean`                 | `true`      |
 
 
 ## Dependencies

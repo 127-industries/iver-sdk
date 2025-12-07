@@ -3,6 +3,7 @@ import { parsePhoneNumber, validatePhoneNumber } from './phone-input.helpers'
 import phoneInputStore, { setCountryByCode } from './phone-input.store'
 import { CountryCode, PhoneValidationResultErrorType } from './types/phone-input.types'
 import { ALLOWED_PHONE_CHARS_REGEX, DEFAULT_L10N_ERROR_MESSAGES_MAP } from './phone-input.configs'
+import { IVerComponentController } from '@/sdk/iver-component-controller'
 
 // TODO: extract all constants and configs into .configs.ts file
 // TODO: implement virtual lists for countries
@@ -12,6 +13,8 @@ import { ALLOWED_PHONE_CHARS_REGEX, DEFAULT_L10N_ERROR_MESSAGES_MAP } from './ph
   shadow: false
 })
 export class PhoneInput {
+  @Prop() controller: IVerComponentController
+  @Prop() unregisterControllerOnUnmount: boolean = true
   @Prop() defaultCountryCode?: CountryCode = 'US'
   @Prop() validationMode: 'blur' | 'touched' = 'touched'
   @Prop() l10nErrorMessagesMap?: Record<PhoneValidationResultErrorType, string> = DEFAULT_L10N_ERROR_MESSAGES_MAP
@@ -25,19 +28,26 @@ export class PhoneInput {
   /* this unreactive state is used to track is input field revisited after initial blur event happens,
      this is used to start validating on each input event after initial blur */
   private isInputRevisited: boolean = false
-
   private phoneInputRef?: HTMLInputElement
+  private componentId = 'phone-input'
 
   componentDidLoad() {
+    this.controller.register(this.componentId, this.getData)
     setCountryByCode(this.defaultCountryCode)
+  }
+
+  disconnectedCallback() {
+    if (this.unregisterControllerOnUnmount) {
+      this.controller.unregister(this.componentId)
+    }
   }
 
   render() {
     return (
-      <Host class="iver-sdk phone-input-wrapper">
-        <label htmlFor="phone-input-field">Phone Number</label>
+      <Host class="iver-sdk iver-phone-input-wrapper">
+        <label htmlFor="iver-phone-input-field" class="iver-form-label">Phone Number</label>
 
-        <div class="phone-input-container">
+        <div class="iver-phone-input-container">
           <country-dropdown/>
           <input
             id="phone-input-field"
@@ -55,7 +65,7 @@ export class PhoneInput {
           />
         </div>
 
-        {this.errorMessage && <span class="error-message">{this.errorMessage}</span>}
+        {this.errorMessage && <span class="iver-error-message">{this.errorMessage}</span>}
       </Host>
     )
   }

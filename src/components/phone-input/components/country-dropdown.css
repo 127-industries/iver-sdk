@@ -7,7 +7,7 @@ country-dropdown {
 }
 
 /* Dropdown Trigger Button */
-.country-dropdown__trigger {
+.iver-country-dropdown__trigger {
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
@@ -29,55 +29,55 @@ country-dropdown {
   white-space: nowrap;
 }
 
-.country-dropdown__trigger:hover {
+.iver-country-dropdown__trigger:hover {
   background-color: var(--color-bg-hover);
   border-color: var(--color-border-hover);
 }
 
-.country-dropdown__trigger:focus {
+.iver-country-dropdown__trigger:focus {
   border-color: var(--color-border-focus);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
-.country-dropdown__trigger:active {
+.iver-country-dropdown__trigger:active {
   background-color: var(--color-bg-active);
 }
 
-.country-dropdown__trigger--open {
+.iver-country-dropdown__trigger--open {
   border-color: var(--color-border-focus);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
-.country-dropdown__trigger:disabled {
+.iver-country-dropdown__trigger:disabled {
   background-color: var(--color-bg-disabled);
   border-color: var(--color-border-disabled);
   color: var(--color-text-disabled);
   cursor: not-allowed;
 }
 
-.country-dropdown__calling-code {
+.iver-country-dropdown__calling-code {
   color: var(--color-text-secondary);
   font-weight: var(--font-weight-normal);
 }
 
 /* Chevron Icon */
-.country-dropdown__chevron {
+.iver-country-dropdown__chevron {
   margin-left: auto;
   transition: transform var(--transition-base);
   color: var(--color-text-secondary);
   flex-shrink: 0;
 }
 
-.country-dropdown__chevron.open {
+.iver-country-dropdown__chevron.iver-open {
   transform: rotate(180deg);
 }
 
 /* Disabled state for chevron */
-.country-dropdown__trigger:disabled .country-dropdown__chevron {
+.iver-country-dropdown__trigger:disabled .iver-country-dropdown__chevron {
   color: var(--color-text-disabled);
 }
 
-.country-dropdown__code-container {
+.iver-country-dropdown__code-container {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -87,7 +87,7 @@ country-dropdown {
   background-color: var(--color-bg-secondary);
 }
 
-.country-dropdown__code-container span {
+.iver-country-dropdown__code-container span {
   width: fit-content;
   font-weight: 700;
   color: var(--color-text-secondary);

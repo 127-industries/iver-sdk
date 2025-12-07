@@ -30,11 +30,11 @@ export class CountryDropdownMenu {
 
   render() {
     return (
-      <Host class="country-dropdown-menu">
-        <div class="search-wrapper">
+      <Host class="iver-country-dropdown-menu">
+        <div class="iver-search-wrapper">
           <input
             type="text"
-            class="country-search"
+            class="iver-country-search"
             placeholder="Search countries..."
             value={this.searchQuery}
             onInput={this.handleSearch}
@@ -42,9 +42,9 @@ export class CountryDropdownMenu {
           />
         </div>
 
-        <ul class="country-dropdown__list" role="listbox">
+        <ul class="iver-country-dropdown__list" role="listbox">
           {this.countriesList.length === 0 ? (
-            <li class="country-dropdown__empty">{this.notFoundMessage}</li>
+            <li class="iver-country-dropdown__empty">{this.notFoundMessage}</li>
           ) : (
             this.countriesList.map(country => (
               <CountryDropdownMenuItem

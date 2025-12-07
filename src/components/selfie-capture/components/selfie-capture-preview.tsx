@@ -12,11 +12,11 @@ export class SelfieCapturePreview {
 
   render() {
     return (
-      <div class="stream-with-guiding-frame-container">
-        <img class="selfie-capture-preview" src={this.selfieUrl} alt="person's selfie image"/>
+      <div class="iver-stream-with-guiding-frame-container">
+        <img class="iver-selfie-capture-preview" src={this.selfieUrl} alt="person's selfie image"/>
 
-        <div class="selfie-capture-blurred-container">
-          <button class="selfie-capture-preview-control" onClick={() => this.selfieRecapture.emit()}>
+        <div class="iver-selfie-capture-blurred-container">
+          <button class="iver-selfie-capture-preview-control" onClick={() => this.selfieRecapture.emit()}>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
@@ -24,7 +24,7 @@ export class SelfieCapturePreview {
             </svg>
           </button>
 
-          <button class="selfie-capture-preview-control" onClick={() => this.selfieConfirm.emit()}>
+          <button class="iver-selfie-capture-preview-control" onClick={() => this.selfieConfirm.emit()}>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M20 6 9 17l-5-5"/>

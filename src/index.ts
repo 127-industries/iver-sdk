@@ -9,3 +9,4 @@
  */
 
 export type * from './components.d.ts'
+export { IVerComponentController } from './sdk/iver-component-controller'

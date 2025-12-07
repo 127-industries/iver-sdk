@@ -5,16 +5,23 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { IVerComponentController } from "./sdk/iver-component-controller";
 import { CountryInfo } from "./components/phone-input/types/phone-input.types";
 import { CountryCode, PhoneValidationResultErrorType } from "./components/phone-input/types/phone-input.types";
+export { IVerComponentController } from "./sdk/iver-component-controller";
 export { CountryInfo } from "./components/phone-input/types/phone-input.types";
 export { CountryCode, PhoneValidationResultErrorType } from "./components/phone-input/types/phone-input.types";
 export namespace Components {
     interface AddressForm {
+        "controller": IVerComponentController;
         /**
           * @default false
          */
         "hasSubmit": boolean;
+        /**
+          * @default true
+         */
+        "unregisterControllerOnUnmount": boolean;
     }
     interface CountryDropdown {
     }
@@ -28,15 +35,8 @@ export namespace Components {
          */
         "notFoundMessage": string;
     }
-    interface GlobalImage {
-        "alt": string;
-        /**
-          * @default ''
-         */
-        "defaultSrc": string;
-        "src": string;
-    }
     interface PhoneInput {
+        "controller": IVerComponentController;
         /**
           * @default 'US'
          */
@@ -50,11 +50,16 @@ export namespace Components {
          */
         "placeholder": string;
         /**
+          * @default true
+         */
+        "unregisterControllerOnUnmount": boolean;
+        /**
           * @default 'touched'
          */
         "validationMode": 'blur' | 'touched';
     }
     interface SelfieCapture {
+        "controller": IVerComponentController;
         /**
           * @default true
          */
@@ -67,6 +72,10 @@ export namespace Components {
           * @default 1080
          */
         "targetWidth": number;
+        /**
+          * @default true
+         */
+        "unregisterControllerOnUnmount": boolean;
     }
     interface SelfieCapturePreview {
         "selfieUrl": string;
@@ -110,12 +119,6 @@ declare global {
         prototype: HTMLCountryDropdownMenuElement;
         new (): HTMLCountryDropdownMenuElement;
     };
-    interface HTMLGlobalImageElement extends Components.GlobalImage, HTMLStencilElement {
-    }
-    var HTMLGlobalImageElement: {
-        prototype: HTMLGlobalImageElement;
-        new (): HTMLGlobalImageElement;
-    };
     interface HTMLPhoneInputElement extends Components.PhoneInput, HTMLStencilElement {
     }
     var HTMLPhoneInputElement: {
@@ -150,7 +153,6 @@ declare global {
         "address-form": HTMLAddressFormElement;
         "country-dropdown": HTMLCountryDropdownElement;
         "country-dropdown-menu": HTMLCountryDropdownMenuElement;
-        "global-image": HTMLGlobalImageElement;
         "phone-input": HTMLPhoneInputElement;
         "selfie-capture": HTMLSelfieCaptureElement;
         "selfie-capture-preview": HTMLSelfieCapturePreviewElement;
@@ -158,10 +160,15 @@ declare global {
 }
 declare namespace LocalJSX {
     interface AddressForm {
+        "controller"?: IVerComponentController;
         /**
           * @default false
          */
         "hasSubmit"?: boolean;
+        /**
+          * @default true
+         */
+        "unregisterControllerOnUnmount"?: boolean;
     }
     interface CountryDropdown {
     }
@@ -176,15 +183,8 @@ declare namespace LocalJSX {
         "notFoundMessage"?: string;
         "onCountrySelected"?: (event: CountryDropdownMenuCustomEvent<boolean>) => void;
     }
-    interface GlobalImage {
-        "alt"?: string;
-        /**
-          * @default ''
-         */
-        "defaultSrc"?: string;
-        "src"?: string;
-    }
     interface PhoneInput {
+        "controller"?: IVerComponentController;
         /**
           * @default 'US'
          */
@@ -198,11 +198,16 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
+          * @default true
+         */
+        "unregisterControllerOnUnmount"?: boolean;
+        /**
           * @default 'touched'
          */
         "validationMode"?: 'blur' | 'touched';
     }
     interface SelfieCapture {
+        "controller"?: IVerComponentController;
         /**
           * @default true
          */
@@ -215,6 +220,10 @@ declare namespace LocalJSX {
           * @default 1080
          */
         "targetWidth"?: number;
+        /**
+          * @default true
+         */
+        "unregisterControllerOnUnmount"?: boolean;
     }
     interface SelfieCapturePreview {
         "onSelfieConfirm"?: (event: SelfieCapturePreviewCustomEvent<void>) => void;
@@ -225,7 +234,6 @@ declare namespace LocalJSX {
         "address-form": AddressForm;
         "country-dropdown": CountryDropdown;
         "country-dropdown-menu": CountryDropdownMenu;
-        "global-image": GlobalImage;
         "phone-input": PhoneInput;
         "selfie-capture": SelfieCapture;
         "selfie-capture-preview": SelfieCapturePreview;
@@ -238,7 +246,6 @@ declare module "@stencil/core" {
             "address-form": LocalJSX.AddressForm & JSXBase.HTMLAttributes<HTMLAddressFormElement>;
             "country-dropdown": LocalJSX.CountryDropdown & JSXBase.HTMLAttributes<HTMLCountryDropdownElement>;
             "country-dropdown-menu": LocalJSX.CountryDropdownMenu & JSXBase.HTMLAttributes<HTMLCountryDropdownMenuElement>;
-            "global-image": LocalJSX.GlobalImage & JSXBase.HTMLAttributes<HTMLGlobalImageElement>;
             "phone-input": LocalJSX.PhoneInput & JSXBase.HTMLAttributes<HTMLPhoneInputElement>;
             "selfie-capture": LocalJSX.SelfieCapture & JSXBase.HTMLAttributes<HTMLSelfieCaptureElement>;
             "selfie-capture-preview": LocalJSX.SelfieCapturePreview & JSXBase.HTMLAttributes<HTMLSelfieCapturePreviewElement>;

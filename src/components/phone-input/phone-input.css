@@ -1,6 +1,6 @@
 @import '../../global/global.css';
 
-.phone-input-wrapper {
+.iver-phone-input-wrapper {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
@@ -10,7 +10,7 @@
   font-family: var(--font-family-base);
 }
 
-.phone-input-container {
+.iver-phone-input-container {
   display: flex;
   gap: var(--spacing-xs);
   flex: 1 0 0;
@@ -20,7 +20,7 @@
 
 /* Responsive adjustments */
 @media (max-width: 480px) {
-  .phone-input-wrapper {
+  .iver-phone-input-wrapper {
     gap: var(--spacing-md);
   }
 }
