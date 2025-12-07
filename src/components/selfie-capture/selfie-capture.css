@@ -1,0 +1,125 @@
+@import '../../global/global.css';
+
+:root {
+  --selfie-capture-stream-height: 500px;
+  --selfie-capture-stream-width: 350px;
+  --selfie-capture-frame-border-radius: 24px;
+}
+
+.selfie-capture-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  gap: var(--spacing-sm);
+  font-family: var(--font-family-base);
+}
+
+.stream-with-guiding-frame-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--selfie-capture-stream-height);
+  width: var(--selfie-capture-stream-width);
+  background-color: var(--color-black);
+  border-radius: var(--selfie-capture-frame-border-radius);
+}
+
+.stream-with-guiding-frame-container .selfie-capture-stream {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* mirror on x axis in order to create real selfie orientation (mirror-like reflection) */
+  border-radius: var(--selfie-capture-frame-border-radius);
+}
+
+.stream-with-guiding-frame-container .selfie-capture-guiding-frame {
+  position: absolute;
+  top: calc(50% - 175px);
+  left: calc(50% - 100px);
+  height: 250px;
+  width: 200px;
+  border-radius: 50%;
+  border: 1px dashed var(--color-gray-300);
+  z-index: 50;
+}
+
+.selfie-capture-blurred-container {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+
+  max-height: 84px;
+  height: 100%;
+  width: 100%;
+
+  padding: var(--spacing-sm);
+  gap: var(--spacing-md);
+
+  backdrop-filter: blur(4px);
+  border-bottom-left-radius: var(--selfie-capture-frame-border-radius);
+  border-bottom-right-radius: var(--selfie-capture-frame-border-radius);
+}
+
+.selfie-capture-button {
+  position: relative;
+  height: 72px;
+  width: 72px;
+
+  border-radius: 50%;
+  border: 2px solid var(--color-white);
+  background-color: transparent;
+
+  cursor: pointer;
+}
+
+.selfie-capture-button::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+
+  height: 64px;
+  width: 64px;
+
+  border-radius: 50%;
+  background-color: var(--color-white);
+}
+
+.selfie-capture-canvas {
+  display: none;
+}
+
+.selfie-capture-preview {
+  height: var(--selfie-capture-stream-height);
+  width: var(--selfie-capture-stream-width);
+  border-radius: var(--selfie-capture-frame-border-radius);
+  object-fit: cover;
+}
+
+.selfie-capture-preview-control {
+  height: 48px;
+  width: 48px;
+  border-radius: 8px;
+  background-color: var(--color-white);
+  border: none;
+  cursor: pointer;
+}
+
+.selfie-capture-camera-error-container {
+  display: flex;
+
+  width: 100%;
+  height: 100%;
+
+  padding: var(--spacing-lg);
+}

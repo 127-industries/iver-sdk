@@ -1,0 +1,94 @@
+@import url('../../../global/global.css');
+
+country-dropdown {
+  display: block;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Dropdown Trigger Button */
+.country-dropdown__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  height: var(--phone-input-height);
+  min-width: var(--phone-dropdown-trigger-width);
+  padding: var(--spacing-sm);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  outline: none;
+  transition: all var(--transition-fast);
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.country-dropdown__trigger:hover {
+  background-color: var(--color-bg-hover);
+  border-color: var(--color-border-hover);
+}
+
+.country-dropdown__trigger:focus {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.country-dropdown__trigger:active {
+  background-color: var(--color-bg-active);
+}
+
+.country-dropdown__trigger--open {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.country-dropdown__trigger:disabled {
+  background-color: var(--color-bg-disabled);
+  border-color: var(--color-border-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.country-dropdown__calling-code {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-normal);
+}
+
+/* Chevron Icon */
+.country-dropdown__chevron {
+  margin-left: auto;
+  transition: transform var(--transition-base);
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.country-dropdown__chevron.open {
+  transform: rotate(180deg);
+}
+
+/* Disabled state for chevron */
+.country-dropdown__trigger:disabled .country-dropdown__chevron {
+  color: var(--color-text-disabled);
+}
+
+.country-dropdown__code-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-secondary);
+}
+
+.country-dropdown__code-container span {
+  width: fit-content;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}

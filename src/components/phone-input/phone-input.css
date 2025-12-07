@@ -1,0 +1,26 @@
+@import '../../global/global.css';
+
+.phone-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  align-items: flex-start;
+  width: 100%;
+  min-width: var(--phone-input-min-width);
+  font-family: var(--font-family-base);
+}
+
+.phone-input-container {
+  display: flex;
+  gap: var(--spacing-xs);
+  flex: 1 0 0;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .phone-input-wrapper {
+    gap: var(--spacing-md);
+  }
+}
