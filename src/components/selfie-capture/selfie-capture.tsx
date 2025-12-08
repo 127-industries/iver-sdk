@@ -147,7 +147,9 @@ export class SelfieCapture {
   private setupVideoStream = async () => SelfieCaptureHelpers.setupVideoStream(this.videoRef, FACING_MODE)
 
   private stopVideStream = () => {
-    SelfieCaptureHelpers.stopStream(this.stream)
+    if (this.stream) {
+      this.stream.getTracks().forEach(track => track.stop())
+    }
 
     if (this.videoRef) {
       this.videoRef.srcObject = null
@@ -190,6 +192,7 @@ export class SelfieCapture {
   }
 
   private confirmSelfie = () => {
+    this.stopVideStream()
     this.isImageConfirmed = true
   }
 }
