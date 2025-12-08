@@ -5,7 +5,6 @@ import { CountryCode, PhoneValidationResultErrorType } from './types/phone-input
 import { ALLOWED_PHONE_CHARS_REGEX, DEFAULT_L10N_ERROR_MESSAGES_MAP } from './phone-input.configs'
 import { IVerComponentController } from '@/sdk/iver-component-controller'
 
-// TODO: extract all constants and configs into .configs.ts file
 // TODO: implement virtual lists for countries
 @Component({
   tag: 'phone-input',
