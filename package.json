@@ -1,6 +1,6 @@
 {
   "name": "@jez.luka/iver-sdk",
-  "version": "0.1.5",
+  "version": "0.1.7",
   "description": "iVer SDK - Identity verification SDK for showcasing real world SDK architecture and integration.",
   "main": "dist/index.cjs.js",
   "module": "dist/index.js",

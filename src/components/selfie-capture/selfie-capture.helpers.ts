@@ -94,6 +94,14 @@ export async function captureSelfie(canvasRef: HTMLCanvasElement, videoRef: HTML
   })
 }
 
+export function stopStream(stream: MediaStream) {
+  if (!stream) {
+    return
+  }
+
+  stream.getTracks().forEach(track => track.stop())
+}
+
 function transformBlobToBase64(resolve: (value: (string | PromiseLike<string>)) => void, reject: (reason?: any) => void) {
   return (blob: Blob) => {
     if (!blob) {

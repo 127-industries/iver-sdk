@@ -35,6 +35,7 @@ export class SelfieCapture {
   @State() permissionState: CustomPermissionState = 'prompt'
   @State() isCapturing: boolean = false
   @State() isStreamReady: boolean = false
+  @State() stream: MediaStream
 
   @State() isImageConfirmed: boolean = false
 
@@ -51,6 +52,8 @@ export class SelfieCapture {
   }
 
   disconnectedCallback() {
+    this.stopVideStream()
+
     if (this.unregisterControllerOnUnmount) {
       this.controller.unregister(this.componentId)
     }
@@ -123,7 +126,8 @@ export class SelfieCapture {
         return
       }
 
-      await this.setupVideoStream()
+      const result = await this.setupVideoStream()
+      this.stream = result.stream
     } catch (error) {
       this.cameraError = SelfieCaptureHelpers.handleCameraError(error)
     }
@@ -141,6 +145,16 @@ export class SelfieCapture {
   }
 
   private setupVideoStream = async () => SelfieCaptureHelpers.setupVideoStream(this.videoRef, FACING_MODE)
+
+  private stopVideStream = () => {
+    SelfieCaptureHelpers.stopStream(this.stream)
+
+    if (this.videoRef) {
+      this.videoRef.srcObject = null
+    }
+
+    this.stream = null
+  }
 
   private captureSelfie = async () => {
     if (this.isCapturing) {
@@ -169,6 +183,8 @@ export class SelfieCapture {
   }
 
   private recaptureSelfie = async () => {
+    this.stopVideStream()
+
     this.selfieUrl = null
     await this.initializeCamera()
   }
