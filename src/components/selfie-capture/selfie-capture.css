@@ -111,6 +111,10 @@
 }
 
 .iver-selfie-capture-preview-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   height: 48px;
   width: 48px;
   border-radius: 8px;

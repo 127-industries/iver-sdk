@@ -24,8 +24,8 @@ export class IVerComponentController {
     this.componentRegistry.clear()
   }
 
-  public getIdentityData() {
-    let structuredData = this.getVeificationResult()
+  public getIdentityData<T extends { score: number; status: 'verified' | 'failed' }>(): T {
+    let structuredData = this.getVerificationResult()
 
     for (const [_, getData] of this.componentRegistry.entries()) {
       structuredData = {
@@ -34,14 +34,14 @@ export class IVerComponentController {
       }
     }
 
-    return structuredData
+    return structuredData as T
   }
 
   public updateData<T>(id: string, data: T) {
     this.componentRegistry.set(id, () => data)
   }
 
-  private getVeificationResult() {
+  private getVerificationResult() {
     const random = Math.random()
     let score: number
 
@@ -51,7 +51,7 @@ export class IVerComponentController {
       score = Math.floor(Math.random() * 51) + 50
     }
 
-    const status = score < 50 ? 'failed' : 'successful'
+    const status = score < 50 ? 'failed' : 'verified'
 
     return {
       score,
