@@ -32,7 +32,9 @@ export class PhoneInput {
   private componentId = 'phone-input'
 
   componentDidLoad() {
-    this.controller.register(this.componentId, this.getData)
+    if (this.controller) {
+      this.controller.register(this.componentId, this.getData)
+    }
     setCountryByCode(this.defaultCountryCode)
   }
 

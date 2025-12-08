@@ -42,7 +42,9 @@ export class AddressForm {
   private componentId = 'address-form'
 
   componentDidLoad() {
-    this.controller.register(this.componentId, this.getData)
+    if (this.controller) {
+      this.controller.register(this.componentId, this.getData)
+    }
   }
 
   disconnectedCallback() {

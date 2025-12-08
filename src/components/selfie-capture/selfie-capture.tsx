@@ -43,7 +43,10 @@ export class SelfieCapture {
   private componentId = 'selfie-capture'
 
   async componentDidLoad() {
-    this.controller.register(this.componentId, this.getData)
+    if (this.controller) {
+      this.controller.register(this.componentId, this.getData)
+    }
+
     await this.initializeCamera()
   }
 
